@@ -1,25 +1,54 @@
-User side
+# Gryffindor Sky Scythes Quidditch Website
 
-The user side of the website is designed to provide fans with information about upcoming matches, previous events, and merchandise.
+This website was developed during the **WMC 4.0** competition and is dedicated to fans of the Gryffindor Sky Scythes Quidditch team. It provides information about upcoming matches, previous events, and merchandise, while also enabling ticket booking and merchandise purchases. The platform offers separate features for users and administrators.
 
-Upcoming matches: The upcoming matches page is the main hub of the website. It lists all of the upcoming matches for the Gryffindor Sky Scythes, as well as other teams in the area. Users can view the match date, time, location, and teams playing. They can also click on a match to view more detailed information, such as the teams' rosters and past match results.
-Previous events and match results: The previous events page lists all of the matches that the Gryffindor Sky Scythes have played in, both home and away. Users can view the match date, time, location, and team playing. They can also view the match results and statistics.
-Ticket booking: The ticket booking page allows users to purchase tickets for upcoming matches. Tickets can be purchased for individual matches or for season passes. Users can choose their seats and pay for their tickets online.
-Admin side
+## User Side Features
 
-The admin side of the website is designed to allow team managers to manage the website and keep it up to date.
+### Upcoming Matches
+- **Main Hub**: Lists all upcoming matches for the Gryffindor Sky Scythes and other local teams.
+- **Match Details**: View match date, time, location, and participating teams.
+- **Detailed Information**: Click on a match to see rosters, past match results, and more.
 
-Add/delete events: Admins can add or delete events from the website. This includes upcoming matches, past matches, and other events, such as tournaments or practices.
-View registered teams: Admins can view a list of all registered teams and their descriptions. This information can be used to contact teams or to add them to upcoming matches.
-Extra features
+### Previous Events and Match Results
+- **Past Matches**: Lists all matches played by the Gryffindor Sky Scythes (home and away).
+- **Statistics**: View match results, dates, times, locations, and team statistics.
 
-The website will have an extra page for our team's merchandise and souvenirs. Users can browse and purchase team apparel, gifts, and other items.
+### Ticket Booking
+- **Online Ticket Purchase**: Buy tickets for individual matches or season passes.
+- **Seat Selection**: Choose seats and pay online.
 
-This is just a brief overview of the web documentation for your Quidditch-themed website. For more detailed information, please refer to the website itself.
+### Merchandise
+- **Browse Products**: Explore team apparel, gifts, and souvenirs.
+- **Purchase Items**: Buy merchandise through the website.
 
-Here are some additional features that could be added to the website in the future:
+## Admin Side Features
 
-Social media integration: The website could be integrated with social media platforms, such as Facebook and Twitter. This would allow users to share information about the team and its matches on social media.
-Live streaming: The website could be used to live stream matches. This would allow fans to watch matches from anywhere in the world.
-Fan forum: The website could have a fan forum where fans can discuss the team, its matches, and other Quidditch-related topics.
-Details: If any user wants to book tickets or buy any merchandise, they have to provide extra credentials other than what they used for the login and sign-up process. 
+### Event Management
+- **Add/Delete Events**: Admins can manage upcoming matches, past matches, and other events like tournaments or practices.
+
+### Team Management
+- **Registered Teams**: View and manage all registered teams and their details.
+
+## Extra Features
+
+### Merchandise Page
+- **Exclusive Page**: Dedicated page for browsing and purchasing team merchandise and souvenirs.
+
+### Future Enhancements
+- **Social Media Integration**: Allow users to share matches and team information on platforms like Facebook and Twitter.
+- **Live Streaming**: Stream matches for fans worldwide.
+- **Fan Forum**: A community space for fans to discuss Quidditch and team-related topics.
+
+### Additional Credentials
+- **Secure Transactions**: Users must provide extra credentials for ticket bookings and merchandise purchases beyond standard login/signup details.
+
+## How to Use
+1. Visit the website to explore upcoming matches, past events, or the merchandise page.
+2. Book tickets for matches or purchase merchandise securely.
+3. Admins can log in to manage matches, events, and teams.
+
+## Developed During
+This project was created as part of **WMC 4.0**, showcasing innovation and Quidditch fandom.
+
+## Improvements
+I was not able to integrate the payment gateway to accept the money so instead what i did was fill a form and we will contact the costumer.
