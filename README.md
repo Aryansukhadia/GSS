@@ -1,54 +1,60 @@
-# Gryffindor Sky Scythes Quidditch Website
+# Gryffindor Sky Scythes
 
-This website was developed during the **WMC 4.0** competition and is dedicated to fans of the Gryffindor Sky Scythes Quidditch team. It provides information about upcoming matches, previous events, and merchandise, while also enabling ticket booking and merchandise purchases. The platform offers separate features for users and administrators.
+A Django website for a fictional Quidditch team, built during the **WMC 4.0** competition. Fans can see matches, request tickets and order merchandise.
 
-## User Side Features
+**Live site:** [gss-six.vercel.app](https://gss-six.vercel.app)
 
-### Upcoming Matches
-- **Main Hub**: Lists all upcoming matches for the Gryffindor Sky Scythes and other local teams.
-- **Match Details**: View match date, time, location, and participating teams.
-- **Detailed Information**: Click on a match to see rosters, past match results, and more.
+## Features
 
-### Previous Events and Match Results
-- **Past Matches**: Lists all matches played by the Gryffindor Sky Scythes (home and away).
-- **Statistics**: View match results, dates, times, locations, and team statistics.
+**For fans**
+- Upcoming matches, loaded from the database
+- Previous matches and team pages
+- Ticket booking form
+- Merchandise page with an order form
+- Contact, sign-up and login forms
 
-### Ticket Booking
-- **Online Ticket Purchase**: Buy tickets for individual matches or season passes.
-- **Seat Selection**: Choose seats and pay online.
+**For admins**
+- Django admin panel for matches, teams, ticket requests, merchandise orders and contact messages
 
-### Merchandise
-- **Browse Products**: Explore team apparel, gifts, and souvenirs.
-- **Purchase Items**: Buy merchandise through the website.
+## Built with
 
-## Admin Side Features
+- Python and Django 4.2
+- SQLite
+- django-material for the admin theme
+- HTML and CSS templates
 
-### Event Management
-- **Add/Delete Events**: Admins can manage upcoming matches, past matches, and other events like tournaments or practices.
+## Run locally
 
-### Team Management
-- **Registered Teams**: View and manage all registered teams and their details.
+```bash
+git clone https://github.com/Aryansukhadia/GSS.git
+cd GSS
+pip install "django==4.2.*" django-material
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+```
 
-## Extra Features
+Open http://127.0.0.1:8000 for the site and http://127.0.0.1:8000/admin for the admin panel.
 
-### Merchandise Page
-- **Exclusive Page**: Dedicated page for browsing and purchasing team merchandise and souvenirs.
+## Project structure
 
-### Future Enhancements
-- **Social Media Integration**: Allow users to share matches and team information on platforms like Facebook and Twitter.
-- **Live Streaming**: Stream matches for fans worldwide.
-- **Fan Forum**: A community space for fans to discuss Quidditch and team-related topics.
+```
+home/            Models, views and URLs for the site
+contactenquiry/  Unused early version of the contact form
+mysite/          Django project settings
+templates/       HTML pages
+static/          Static files
+```
 
-### Additional Credentials
-- **Secure Transactions**: Users must provide extra credentials for ticket bookings and merchandise purchases beyond standard login/signup details.
+## Known limitations
 
-## How to Use
-1. Visit the website to explore upcoming matches, past events, or the merchandise page.
-2. Book tickets for matches or purchase merchandise securely.
-3. Admins can log in to manage matches, events, and teams.
+This is a competition prototype and is not ready for real users.
 
-## Developed During
-This project was created as part of **WMC 4.0**, showcasing innovation and Quidditch fandom.
+- **No payments.** Ticket and merchandise forms save a request, and the team would contact the customer.
+- **Login is not real authentication.** The login and sign-up forms only save what was typed, and passwords are not hashed. Do not enter a real password.
 
-## Improvements
-I was not able to integrate the payment gateway to accept the money so instead what i did was fill a form and we will contact the costumer.
+## Ideas for later
+
+- Payment gateway
+- Django's built-in authentication
+- Social sharing, live streaming and a fan forum
