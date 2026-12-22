@@ -1,98 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sign Up Page">
-    <meta name="keywords" content="sign up, registration, user">
-    <meta name="author" content="Your Name">
-    <title>Ticket Portal</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative&display=swap" rel="stylesheet">
-
-    <style>
-        /* Your CSS styles go here */
-        body {
-            font-family: 'Cinzel Decorative', cursive;
-            margin: 0;
-            padding: 0;
-            background-color: #3e2358;
-        }
-        .signup-container {
-            max-width: 500px;
-            margin: 100px auto;
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-        }
-        .signup-container h2 {
-            text-align: center;
-        }
-        .signup-form {
-            margin-top: 20px;
-        }
-        .form-group {
-            margin-bottom: 20px;
-        }
-        .form-group label {
-            display: block;
-            font-weight: bold;
-        }
-        .form-group input {
-            width: 96%;
-            padding: 10px;
-            margin-right: 20px;
-            border: 1px solid #ccc;
-            border-radius: 10px;
-        }
-        .form-group button {
-            width: 100%;
-            padding: 10px;
-            background-color: #007bff;
-            color: #fff;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-        .form-group button:hover {
-            background-color: #0056b3;
-        }
-    </style>
-</head>
-<body>
-    <div class="signup-container">
-        <h2>Buy Now</h2>
-        <form method="POST" >
-             {% csrf_token %}
-             {% comment %} {{ form.as._p }} {% endcomment %}
-            <div class="form-group">
-                <label for="username">Name</label>
-                <input type="text" class="form-control" id="username" name="username" required>
-            </div>
-            <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" class="form-control" required>
-            </div>
-            
-            <div class="form-group">
-                <label for="address">Address</label>
-                <input type="address" id="address" name="address" class="form-control" required>
-            </div>
-            <div class="form-group">
-                <label for="match">Match No.</label>
-                <input type="match" id="match" name="match" class="form-control" required>
-            </div>
-            <div class="form-group">
-                <label for="quantity">Quantity</label>
-                <input type="quantity" id="quantity" name="quantity" class="form-control" required>
-            </div>
-            <div class="form-group">
-                <button type="submit">Pay Now</button>
-            </div>
-              
-        </form>
-    </div>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}Book tickets{% endblock %}
+{% block content %}
+<div class="wrap form-page">
+  <div class="form-intro">
+    <h1>Book tickets</h1>
+    <p>Send your request and the team will contact you by email. No payment is taken on this site.</p>
+  </div>
+  {% if matches %}
+  <form class="card" method="post">
+    {% csrf_token %}
+    <div class="field"><label for="match">Match</label>
+      <select id="match" name="match" required>
+        <option value="">Choose a match</option>
+        {% for match in matches %}<option value="{{ match.id }}"{% if match.id == selected %} selected{% endif %}>{{ match.id }}. {{ match.team1 }} v {{ match.team2 }}, {{ match.date|date:"j M Y" }}</option>{% endfor %}
+      </select></div>
+    <div class="field"><label for="quantity">Number of tickets</label><input type="number" id="quantity" name="quantity" min="1" max="100" value="{{ request.POST.quantity|default:1 }}" required></div>
+    {% include "_buyer_fields.html" %}
+    <button class="btn" type="submit">Request tickets</button>
+  </form>
+  {% else %}
+  <p>No matches are open for booking yet. <a href="{% url 'played' %}">See past results</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

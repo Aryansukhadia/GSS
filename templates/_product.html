@@ -1,0 +1,5 @@
+{% load static humanize %}<a class="product" href="{% url 'buy' %}?item={{ product.code }}">
+  <img src="{% static product.image %}" alt="" loading="lazy">
+  <h{{ level }}>{{ product.name }}</h{{ level }}>
+  <p class="price">₹{{ product.price|intcomma }}</p>
+</a>

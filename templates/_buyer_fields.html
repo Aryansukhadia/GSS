@@ -1,0 +1,3 @@
+<div class="field"><label for="username">Name</label><input id="username" name="username" autocomplete="name" maxlength="122" value="{{ request.POST.username }}" required></div>
+<div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" maxlength="122" value="{{ request.POST.email }}" required></div>
+<div class="field"><label for="address">Address</label><textarea id="address" name="address" rows="3" autocomplete="street-address" required>{{ request.POST.address }}</textarea></div>
